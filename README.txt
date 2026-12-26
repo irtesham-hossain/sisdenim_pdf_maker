@@ -1,10 +1,10 @@
 Clothing catalogue maker
 
-Upload every file in this folder to the same place on your host.
-index.html is the page. The other files are needed for the crop, light and background tools.
-Open the page through the hosted link, not by double-clicking index.html.
+Turns garment photos into a buyer catalogue as a PDF or PowerPoint.
 
-To change the presenter, company or contacts, edit the line that starts with "const CO=" in index.html.
+Run it on your computer:  python3 -m http.server 8000   then open http://localhost:8000
+Host it: upload the whole repository to any static host. On Vercel choose no framework and no build command.
+Change the presenter, company or contacts in js/config.js.
 
 Third-party parts: U2-Net-p model (Apache 2.0), ONNX Runtime Web (MIT), jsPDF (MIT),
 PptxGenJS (MIT), heic2any (MIT), Inter and Lora fonts (SIL OFL).
