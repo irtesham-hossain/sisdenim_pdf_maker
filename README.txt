@@ -7,4 +7,4 @@ Host it: upload the whole repository to any static host. On Vercel choose no fra
 Change the presenter, company or contacts in js/config.js.
 
 Third-party parts: U2-Net-p model (Apache 2.0), ONNX Runtime Web (MIT), jsPDF (MIT),
-PptxGenJS (MIT), heic2any (MIT), Inter and Lora fonts (SIL OFL).
+PptxGenJS (MIT), read-excel-file (MIT), Fashion-MNIST data used to train the rotation check (MIT), heic2any (MIT), Inter and Lora fonts (SIL OFL).

@@ -1,12 +1,13 @@
 // actions
-let typed=null;
-document.addEventListener('focusin',()=>typed=null);
+let typed=null,codeWas='';
+document.addEventListener('focusin',e=>{typed=null;if(e.target.dataset.k==='code')codeWas=e.target.value});
 document.addEventListener('input',e=>{const t=e.target,{i,k,s}=t.dataset;if(k){if(typed!==t){mark();typed=t}S.info[i][k]=t.value;const p=at(i);if(k!=='price'&&p.same&&p.pics[1])S.info[p.pics[1]][k]=t.value;redraw(p);touch()}else if(s){if(typed!==t){mark();typed=t}S[s]=t.value;touch();if(s==='name'&&M)$('all').firstElementChild.outerHTML=svg('cover','Page 1')}});
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset.l){mark();const k=t.dataset.l;S.look[k]=t.checked;cutOff=false;for(const id of S.pages.flatMap(p=>p.pics)){const f=ed(id),m=K[f.m];f[k]=t.checked&&!(m&&!m.edited&&m.unc>.25&&k!=='light')}render();touch();work();return}
-if(t.dataset.k)hints();
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.l){mark();const k=t.dataset.l;S.look[k]=t.checked;cutOff=false;for(const id of S.pages.flatMap(p=>p.pics)){const f=ed(id);if(k==='auto'){if(t.checked)delete f.old;autoTurn(f)}else f[k]=t.checked&&!unsafe(K[f.m],k)}render();touch();work();return}
+if(t.dataset.k){const{i,k}=t.dataset;if(k!=='price'&&k!=='style'){fabricTyped(i,k,codeWas);if(k==='code')codeWas=t.value}hints()}
 if(t.id==='mode'){S.mode=t.value;touch()}
 if(t.id==='only')list();
 if(t.id==='f_pics'&&t.files.length){const f=[...t.files];t.value='';add(f)}
+if(t.id==='f_xl'&&t.files.length){const f=t.files[0];t.value='';openExcel(f)}
 if(t.id==='f_bk'&&t.files.length){const f=t.files[0];t.value='';restore(f)}
 if(t.dataset.a2==='same'){const p=S.pages.find(p=>p.id===t.closest('[data-pg]').dataset.pg);mark();p.same=t.value==='1';if(p.same)INF.forEach(k=>S.info[p.pics[1]][k]=S.info[p.pics[0]][k]);const i=S.pages.indexOf(p);t.closest('.it').outerHTML=card(p,i);$('same_'+p.id).focus();touch()}});
 document.addEventListener('click',async e=>{const b=e.target.closest('button');const cd=e.target.closest('.card');
@@ -26,7 +27,8 @@ if(a==='here'){move(sel,p);sel=null}
 if(a==='alone'){if(!sel)return say('Tap a picture first, or drag one here.');if(at(sel).pics.length>1)move(sel,null);sel=null}
 if(a==='unsel')sel=null;
 if(a==='rm'){mark();const q=at(sel);q.pics.splice(q.pics.indexOf(sel),1);q.same=true;tidy();sel=null;say('Picture deleted. Undo brings it back.')}
-if(a==='rot'){const id=sel,bm=await createImageBitmap(P[id].full);const n=await make(bm,1,P[id].name,P[id].size),nid=uid(),q=at(id);mark();own(nid,n);put('p:'+nid,n).catch(lost);S.info[nid]=copy(S.info[id]);S.ed[nid]=on(ed(id))?{...S.look}:flags();q.pics[q.pics.indexOf(id)]=nid;sel=nid}
+if(a==='rot'){mark();const f=ed(sel);f.turn=(f.turn+1)%4;f.hand=true}
+if(a==='turnup'||a==='turnok'){mark();const f=ed(b.dataset.id);if(a==='turnup')f.turn=K[f.m].up;f.hand=true}
 if(a==='above'){mark();const src=S.pages[i-1].pics[0];for(const x of p.same?p.pics:[p.pics[0]])INF.forEach(k=>S.info[x][k]=S.info[src][k]);if(p.pics.length>1&&!p.same)p.same=same(...p.pics)}
 if(a==='fix'){step='info';$('only').checked=true;scrollTo(0,0)}
 if(a==='fresh'){mark();S={...S,name:'',pages:[],info:copy(S.info)};step='pics';say('New catalogue started. Undo brings the last one back.')}
