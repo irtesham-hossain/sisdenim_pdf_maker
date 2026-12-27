@@ -7,6 +7,6 @@ async function make(src,rot,name,size){const c=fitCv(src,2000,rot),t=fitCv(c,640
 async function add(files){if(busy)return;files=[...files].filter(f=>/^image\//.test(f.type)||/\.(hei[cf]|jpe?g|png|webp)$/i.test(f.name));if(!files.length)return say('No pictures found. Choose JPG, PNG, WebP or HEIC files.');
 busy=true;files.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));mark();const have=new Set(S.pages.flatMap(p=>p.pics).map(i=>P[i].name+P[i].size)),ids=[],bad=[];let n=0,dup=0;
 for(const f of files){say(`Adding picture ${++n} of ${files.length}…`,1);if(have.has(f.name+f.size)){dup++;continue}
-try{const b=await open_(f),p=await make(b,0,f.name,f.size);b.close?.();const id=uid();own(id,p);put('p:'+id,p).catch(lost);S.info[id]={style:'',comp:'',code:'',price:''};S.ed[id]=cutOff?flags():{...S.look};ids.push(id);have.add(f.name+f.size)}catch{bad.push(f.name)}await wait()}
+try{const b=await open_(f),p=await make(b,0,f.name,f.size);b.close?.();const id=uid();own(id,p);put('p:'+id,p).catch(lost);S.info[id]={style:'',comp:'',code:'',price:''};S.ed[id]=cutOff?flags():fresh();ids.push(id);have.add(f.name+f.size)}catch{bad.push(f.name)}await wait()}
 S.pages.push(...group(ids,S.mode));busy=false;render();touch();work();
 const m=[ids.length&&`${ids.length} picture${ids.length>1?'s':''} added and sorted.`,dup&&`${dup} already here, skipped.`,bad.length&&`Could not open ${bad.join(', ')}.`].filter(Boolean).join(' ');if(!failed)say(m,bad.length)}

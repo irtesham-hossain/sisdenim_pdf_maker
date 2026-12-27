@@ -10,12 +10,12 @@
 <div id="drop"><div><h2>Add all your pictures together</h2><p>They are sorted into pages for you, one or two to a page. Each photo is cropped, brightened and placed on a clean background. Then add the fabric details and FOB price, and download a PDF or PowerPoint.</p><div class="row"><label class="file main"><span id="addT">Choose pictures</span><input type="file" id="f_pics" accept="image/*,.heic,.heif" multiple></label><span class="mut">or drop them here</span></div></div>
 <svg viewBox="0 0 640 360" role="img" aria-label="Example page with a jacket, details and trousers"><rect width="640" height="360" fill="#f2efe6"/><rect x="28" y="50" width="180" height="230" fill="#34414c"/><rect x="432" y="50" width="180" height="230" fill="#34414c"/><path d="M95 88l23 12 23-12 34 18 18 118-24 5-11-62v66H78v-66l-11 62-24-5 18-118z" fill="#7fa3c4"/><path d="M118 100v133M78 150h30v22H78zM128 150h30v22h-30z" fill="none" stroke="#4e7398" stroke-width="3"/><path d="M95 88l23 12 23-12-10-8h-26z" fill="#a9c3da"/><path d="M482 74h80l14 188h-42l-12-120-12 120h-42z" fill="#7fa3c4"/><path d="M482 74h80l2 16h-84zM522 90v50" fill="#6a90b3" stroke="#4e7398" stroke-width="3"/><g fill="#1c1d1b" font-family="CLora,Georgia,serif" font-size="27"><text x="232" y="84">PRODUCT</text><text x="232" y="114">DETAILS</text></g><g fill="#1c1d1b" font-family="CInter,sans-serif" font-weight="700" font-size="12.5"><text x="232" y="164">STYLE NAME</text><text x="232" y="186">COMPOSITION</text><text x="232" y="208">FABRIC CODE</text><text x="28" y="306">FOB PRICE</text><text x="432" y="306">FOB PRICE</text></g></svg></div>
 <div id="tools" class="row sp" hidden><div class="row"><label for="mode">Sort pictures</label><select id="mode"><option value="colour">Match similar colours and prints</option><option value="two">Two per page, in order</option><option value="one">One per page</option></select><button data-a="sort">Sort all again</button></div><span class="mut" id="count"></span></div>
-<div id="lookR" class="row" hidden><span class="mut">Improve all photos</span><label class="tk"><input type="checkbox" id="l_crop" data-l="crop">Crop to garment</label><label class="tk"><input type="checkbox" id="l_light" data-l="light">Fix light</label><label class="tk"><input type="checkbox" id="l_bg" data-l="bg">Clean background</label><span class="mut" id="lookT" role="status"></span></div>
+<div id="lookR" class="row" hidden><span class="mut">Improve all photos</span><label class="tk"><input type="checkbox" id="l_auto" data-l="auto">Auto rotate</label><label class="tk"><input type="checkbox" id="l_crop" data-l="crop">Crop to garment</label><label class="tk"><input type="checkbox" id="l_light" data-l="light">Fix light</label><label class="tk"><input type="checkbox" id="l_bg" data-l="bg">Clean background</label><span class="mut" id="lookT" role="status"></span></div>
 <div id="bar" class="row sp" hidden><span>Tap another picture to swap, or a page to move it there.</span><div class="row"><button data-a="photo">Edit photo</button><button data-a="rot">Rotate</button><button data-a="alone">Own page</button><button data-a="rm">Delete picture</button><button data-a="unsel">Cancel</button></div></div>
 <div id="grid"></div>
 </section>
 <section id="v_info" hidden>
-<div class="row sp"><h2>Fabric details and FOB price</h2><label class="row" style="color:var(--ink)"><input type="checkbox" id="only" style="width:20px;min-height:20px"> Only pages with something missing</label></div>
+<div class="row sp"><h2>Fabric details and FOB price</h2><div class="row"><label class="file">Fill from Excel<input type="file" id="f_xl" accept=".xlsx,.xls,.csv,.tsv"></label><label class="row" style="color:var(--ink)"><input type="checkbox" id="only" style="width:20px;min-height:20px"> Only pages with something missing</label></div></div>
 <div id="list"></div>
 </section>
 <section id="v_out" hidden>
@@ -31,6 +31,7 @@
 <p class="mut">Fix the cut-out with a brush. Erase removes leftover wall. Restore brings back missing garment.</p><div class="row"><button data-m="view">Look</button><button data-m="cut">Erase</button><button data-m="add">Restore</button></div>
 <label>Brush size<input type="range" id="e_size" min="8" max="140" value="44" style="padding:0"></label><button data-e="undo" id="edU">Undo brush</button>
 <div class="row"><button class="main" data-e="ok">Done</button><button data-e="cancel">Cancel</button></div></div></div></dialog>
+<dialog id="xl" aria-labelledby="xlH"><h2 id="xlH">Fill from Excel</h2><div id="xlB"></div><label class="tk"><input type="checkbox" id="x_rep">Replace what is already there</label><div class="row"><button class="main" data-xl="ok" id="x_ok">Fill</button><button data-xl="cancel">Cancel</button></div></dialog>
 <div id="msg" role="status" hidden></div><datalist id="d_comp"></datalist><datalist id="d_code"></datalist>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="js/config.js"></script>
@@ -38,10 +39,13 @@
 <script src="js/storage.js"></script>
 <script src="js/pictures.js"></script>
 <script src="js/photo.js"></script>
+<script src="js/rotate.js"></script>
 <script src="js/sorting.js"></script>
 <script src="js/pages.js"></script>
 <script src="js/screens.js"></script>
 <script src="js/actions.js"></script>
 <script src="js/export.js"></script>
+<script src="js/fabrics.js"></script>
+<script src="js/excel.js"></script>
 <script src="js/start.js"></script>
 </body></html>
